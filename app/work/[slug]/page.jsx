@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getWork(slug);
   if (!p) return {};
-  const image = `${p.cover}.webp`;
+  const image = `${p.cover.replace("-cover", "-og")}.jpg`; // jpg, because LinkedIn often skips webp previews
   // keep both inside the length Google shows
   const fit = (max, options) => options.find((o) => o.length <= max) || options.at(-1);
   const title = fit(62, [`${p.title}, ${p.type} | Muhammad Usman`, `${p.title} Case Study | Muhammad Usman`, `${p.title} | Muhammad Usman`]);
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
     title: { absolute: title },
     description,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { type: "article", url: `/work/${p.slug}`, siteName: "Muhammad Usman", title: `${p.title} | Muhammad Usman`, description: p.summary, images: [{ url: image, width: 1600, height: 1100, alt: `${p.title} mockup` }] },
+    openGraph: { type: "article", url: `/work/${p.slug}`, siteName: "Muhammad Usman", title: `${p.title} | Muhammad Usman`, description: p.summary, images: [{ url: image, width: 1200, height: 630, alt: `${p.title} mockup` }] },
     twitter: { card: "summary_large_image", title: `${p.title} | Muhammad Usman`, description: p.summary, images: [image] },
   };
 }
