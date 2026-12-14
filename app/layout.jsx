@@ -1,14 +1,23 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Contact from "@/components/Contact";
+import SocialRail from "@/components/SocialRail";
+import JsonLd from "@/components/JsonLd";
 import { site, socials } from "@/components/data";
 import { SITE_URL } from "@/components/config";
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "900"], variable: "--font-inter", display: "swap" });
+// Fonts are served from the site itself: faster on phones and no outside requests
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 700", variable: "--font-inter", display: "swap" });
+const satoshi = localFont({ src: [{ path: "./fonts/satoshi-700.woff2", weight: "700" }, { path: "./fonts/satoshi-900.woff2", weight: "900" }], variable: "--font-satoshi", display: "swap" });
 
-const title = "Muhammad Usman | AI Automation Developer & WordPress Developer in Karachi";
+const serif = localFont({ src: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic", variable: "--font-serif", display: "swap" });
+
+const title = "Muhammad Usman | AI Automation & WordPress Developer Karachi";
 const description =
-  "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. He builds GoHighLevel CRM systems, n8n workflows, AI agents and fast, SEO-friendly websites on WordPress, Shopify, Webflow and Wix.";
+  "AI Automation and CMS Developer in Karachi, Pakistan. I build WordPress, Shopify and Webflow websites, GoHighLevel CRM systems, n8n workflows and AI agents.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,25 +64,23 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#060a17",
-  colorScheme: "dark",
+  themeColor: "#f5f5f1",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 // Structured data so Google can connect the name, the job and the social profiles (LinkedIn, GitHub...)
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
+const graph = [
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: site.fullName,
       alternateName: ["Usman", "musmanirfan"],
       url: SITE_URL,
-      image: `${SITE_URL}/images/usman-cutout.png`,
+      image: `${SITE_URL}/opengraph-image.png`,
       jobTitle: "AI Automation & CMS Developer",
-      description,
+      description: "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. Usman builds websites on WordPress, Shopify, Webflow, Wix and Squarespace, and the GoHighLevel, n8n and AI systems behind them.",
       email: `mailto:${site.email}`,
       telephone: "+923352309390",
       address: { "@type": "PostalAddress", addressLocality: "Karachi", addressRegion: "Sindh", addressCountry: "PK" },
@@ -93,28 +100,23 @@ const jsonLd = {
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_URL}/#profile`,
-      url: SITE_URL,
-      name: title,
-      mainEntity: { "@id": `${SITE_URL}/#person` },
-    },
-  ],
-};
+];
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${satoshi.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* Clash Display (free, Fontshare) */}
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd graph={graph} />
       </head>
       <body suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <a href="#main" className="skip">Skip to content</a>
+          <Header />
+          <SocialRail />
+          <div id="main">{children}</div>
+          <Contact />
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );
