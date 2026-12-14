@@ -7,4 +7,4 @@ export const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "ddac257a-96fc-
 // On Vercel this follows the production domain by itself. NEXT_PUBLIC_SITE_URL overrides it on any host.
 // Only use SITE_URL in server files: the Vercel variable is not sent to the browser.
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || vercel || "https://usmanfolio.netlify.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || vercel || "https://usmanirfan.com").replace(/\/$/, "");

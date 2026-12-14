@@ -4,7 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  NEXT_PUBLIC_SITE_URL = "https://usmanfolio.netlify.app"
+  NEXT_PUBLIC_SITE_URL = "https://usmanirfan.com"
 
 # cache videos, images and fonts for a long time (file names don't change often)
 [[headers]]
