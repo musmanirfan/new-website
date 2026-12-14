@@ -7,7 +7,7 @@ export const site = {
   fullName: "Muhammad Usman",
   role: "AI Automation & CMS Developer",
   city: "Karachi, Pakistan",
-  email: "osmanmala356@gmail.com",
+  email: "usmanmala356@gmail.com",
   phone: "+92 335 2309 390",
   phoneHref: "tel:+923352309390",
   whatsapp: "https://wa.me/+923352309390",
