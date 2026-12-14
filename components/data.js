@@ -45,8 +45,8 @@ export const services = [
   {
     no: "03",
     title: "AI Agents",
-    desc: "Agents that read, decide and act, so repetitive work gets done without someone watching it.",
-    items: ["Claude Code agents", "AI inside n8n workflows", "Prompt engineering", "LangGraph (learning)"],
+    desc: "Agents that talk on the phone, read, decide and act, so repetitive work gets done without someone watching it.",
+    items: ["AI calling agents (Vapi & ElevenLabs)", "Claude Code agents", "n8n AI workflows & prompt engineering", "LangGraph (learning)"],
   },
 ];
 
@@ -67,7 +67,7 @@ export const experience = [
 export const faq = [
   {
     q: "Who is Muhammad Usman?",
-    a: "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. Usman builds websites on WordPress, Shopify, Webflow, Wix and Squarespace, and the GoHighLevel, n8n and AI systems that follow up with the leads those websites bring in.",
+    a: "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. Usman builds websites on WordPress, Shopify, Webflow, Wix and Squarespace, and the GoHighLevel, n8n, AI calling and AI agent systems that follow up with the leads those websites bring in.",
   },
   {
     q: "What does an AI automation developer do?",
@@ -80,6 +80,10 @@ export const faq = [
   {
     q: "What can you automate with GoHighLevel and n8n?",
     a: "Lead capture, sales pipelines, SMS and email follow-ups, missed-call text-back, call booking, reminders and review requests. I can also connect other tools through webhooks and REST APIs.",
+  },
+  {
+    q: "Do you build AI calling agents?",
+    a: "Yes. I build AI calling agents with Vapi and ElevenLabs. Vapi runs the phone call and ElevenLabs gives the agent a natural voice. A calling agent can talk to a lead, answer common questions and collect their details, so the team only steps in when it is needed.",
   },
   {
     q: "Can you add automation to a website I already have?",

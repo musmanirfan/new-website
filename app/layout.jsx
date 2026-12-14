@@ -17,7 +17,7 @@ const serif = localFont({ src: "./fonts/instrument-serif-italic.woff2", weight: 
 
 const title = "Muhammad Usman | AI Automation & WordPress Developer Karachi";
 const description =
-  "AI Automation and CMS Developer in Karachi, Pakistan. I build WordPress, Shopify and Webflow websites, GoHighLevel CRM systems, n8n workflows and AI agents.";
+  "AI Automation and CMS Developer in Karachi, Pakistan. I build WordPress, Shopify and Webflow websites, GoHighLevel CRM systems, n8n workflows and AI calling agents.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,6 +38,10 @@ export const metadata = {
     "GoHighLevel automation",
     "CRM automation",
     "AI agents developer",
+    "AI calling agent developer",
+    "AI voice agent developer",
+    "Vapi developer",
+    "ElevenLabs voice agent",
     "WordPress developer Karachi",
     "Shopify developer",
     "Webflow developer",
@@ -80,7 +84,7 @@ const graph = [
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image.png`,
       jobTitle: "AI Automation & CMS Developer",
-      description: "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. Usman builds websites on WordPress, Shopify, Webflow, Wix and Squarespace, and the GoHighLevel, n8n and AI systems behind them.",
+      description: "Muhammad Usman is an AI Automation and CMS Developer in Karachi, Pakistan. Usman builds websites on WordPress, Shopify, Webflow, Wix and Squarespace, and the GoHighLevel, n8n, AI calling and AI agent systems behind them.",
       email: `mailto:${site.email}`,
       telephone: "+923352309390",
       address: { "@type": "PostalAddress", addressLocality: "Karachi", addressRegion: "Sindh", addressCountry: "PK" },
@@ -89,7 +93,7 @@ const graph = [
         { "@type": "EducationalOrganization", name: "Saylani Mass IT Training (SMIT)" },
       ],
       worksFor: { "@type": "Organization", name: "StepTech" },
-      knowsAbout: ["AI automation", "n8n", "GoHighLevel", "CRM automation", "AI agents", "Prompt engineering", "Webhooks", "REST APIs", "WordPress", "WooCommerce", "Shopify", "Webflow", "Wix", "Squarespace", "React.js", "Next.js", "JavaScript", "TypeScript"],
+      knowsAbout: ["AI automation", "n8n", "GoHighLevel", "CRM automation", "AI agents", "AI calling agents", "Vapi", "ElevenLabs", "Prompt engineering", "Webhooks", "REST APIs", "WordPress", "WooCommerce", "Shopify", "Webflow", "Wix", "Squarespace", "React.js", "Next.js", "JavaScript", "TypeScript"],
       sameAs: socials.filter((s) => !s.url.includes("wa.me")).map((s) => s.url),
     },
     {
