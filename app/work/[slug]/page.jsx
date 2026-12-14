@@ -127,7 +127,6 @@ export default async function CaseStudy({ params }) {
               <Video src={v.src} poster={v.poster} label={`${p.title} video`} />
             </Reveal>
           ))}
-          {p.note && <p className="case-note">{p.note}</p>}
         </section>
       )}
 
@@ -144,6 +143,8 @@ export default async function CaseStudy({ params }) {
           })}
         </section>
       )}
+
+      {p.note && <p className="container case-note">{p.note}</p>}
 
       <section className="sec">
         <div className="container">

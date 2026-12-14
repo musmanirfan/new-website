@@ -83,7 +83,7 @@ export const faq = [
   },
   {
     q: "Do you build AI calling agents?",
-    a: "Yes. I build AI calling agents with Vapi and ElevenLabs. Vapi runs the phone call and ElevenLabs gives the agent a natural voice. A calling agent can talk to a lead, answer common questions and collect their details, so the team only steps in when it is needed.",
+    a: "Yes. I build AI calling agents with Vapi and ElevenLabs. Vapi runs the phone call and ElevenLabs gives the agent a natural voice. For a construction company, I built an agent that calls people after they fill in a website form, confirms their interest, location and meeting time, and asks for any missing details.",
   },
   {
     q: "Can you add automation to a website I already have?",

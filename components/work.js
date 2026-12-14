@@ -192,6 +192,20 @@ const projects = [
     shots: 1,
   },
   {
+    slug: "ai-calling-agent",
+    title: "AI Calling Agent",
+    type: "Voice agent for a construction company",
+    cat: ["AI & Automation"],
+    stack: ["Vapi", "ElevenLabs"],
+    summary: "An AI voice agent that phones people after they fill in a form on a construction company's website and confirms the details.",
+    about: "The client is a construction company that gets project enquiries through the forms on its website. Every enquiry needs a conversation before anyone can plan a visit.",
+    challenge: "A form only tells part of the story. Someone still had to phone each person, check they were serious, ask where the project is and agree a time to meet.",
+    solution: "Sending the form now triggers a call from the agent. Vapi handles the call and ElevenLabs gives the agent a natural voice. It goes through the enquiry, confirms interest, location and meeting time, and asks for any other detail that is needed.",
+    features: ["Call starts after a website form is sent", "Confirms the details from the form", "Checks how interested the person is", "Confirms location and meeting time", "Asks for any extra detail needed", "Natural voice from ElevenLabs"],
+    note: "The screens shown are a demo with sample data.",
+    shots: 2,
+  },
+  {
     slug: "ai-project-manager-agent",
     title: "AI Project Manager Agent",
     type: "Claude Code agent + Trello",
@@ -577,7 +591,7 @@ export const categories = ["All", "Websites", "E-commerce", "Healthcare", "AI & 
 
 // Home page
 export const featured = ["macaw-post-production", "hustle-fundraise", "degachi", "heliotec", "koma", "360-hip"];
-export const automation = ["ghl-lead-system", "ai-project-manager-agent", "n8n-ai-workflows", "figma-to-wordpress-agents"];
+export const automation = ["ai-calling-agent", "ghl-lead-system", "ai-project-manager-agent", "n8n-ai-workflows"];
 export const strip = ["gravy-work", "lux-plastic-surgery", "credex-healthcare", "oscar-karem", "in-derm-skin-clinic", "janice-greenwald", "the-vanta-creative", "cali-diamonds"];
 
 export const getWork = (slug) => work.find((w) => w.slug === slug);

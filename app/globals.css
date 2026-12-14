@@ -314,7 +314,7 @@ p { text-wrap: pretty; }
 .case-features li::before { content: ""; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--accent); flex: none; }
 .case-videos { display: grid; gap: 24px; padding-top: 96px; }
 .case-video video { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: var(--navy); }
-.case-note { font-size: 14px; color: var(--muted); }
+.case-note { margin-top: 20px; font-size: 14px; color: var(--muted); }
 .case-gallery { display: grid; gap: 24px; padding-top: 24px; }
 .case-videos + .case-gallery { padding-top: 24px; }
 .case-text + .case-gallery { padding-top: 96px; }
