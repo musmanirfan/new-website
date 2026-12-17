@@ -1,4 +1,4 @@
-import { Hero, SelectedWork, Automation, Services, About, Faq } from "@/components/Home";
+import { Hero, Manifesto, SelectedWork, Automation, Services, About, Faq } from "@/components/Home";
 import JsonLd from "@/components/JsonLd";
 import { services, faq } from "@/components/data";
 import { SITE_URL } from "@/components/config";
@@ -30,6 +30,7 @@ export default function Page() {
     <main>
       <JsonLd graph={graph} />
       <Hero />
+      <Manifesto />
       <SelectedWork />
       <Automation />
       <Services />

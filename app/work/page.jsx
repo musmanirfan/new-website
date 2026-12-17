@@ -3,6 +3,7 @@ import { Reveal } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { work } from "@/components/work";
 import { SITE_URL } from "@/components/config";
+import SectionHead from "@/components/SectionHead";
 
 const title = "Projects & Case Studies";
 const description =
@@ -37,11 +38,7 @@ export default function WorkPage() {
       <JsonLd graph={graph} />
       <section className="sec page-top">
         <div className="container">
-          <Reveal>
-            <p className="eyebrow">Portfolio</p>
-            <h1 className="h1">Projects & case studies</h1>
-            <p className="page-lead">Websites, online stores and the automation behind them. Open any project to read what the business needed and how I built it.</p>
-          </Reveal>
+          <SectionHead as="h1" label="Portfolio" title="Projects & case studies" lead="Websites, online stores and the automation behind them. Open any project to read what the business needed and how I built it." />
           <WorkGrid />
         </div>
       </section>

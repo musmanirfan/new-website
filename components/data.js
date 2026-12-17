@@ -56,11 +56,11 @@ export const about = {
 };
 
 export const experience = [
-  { company: "StepTech", role: "Full Stack & AI Automation Developer", date: "2026 — Now" },
-  { company: "Zaple", role: "CMS & Full-Stack Developer", date: "2025 — 2026" },
-  { company: "Allied Health Media", role: "WordPress Developer (Remote)", date: "2025 — 2026" },
-  { company: "Tech-Zone 360", role: "WordPress & Frontend Developer", date: "2024 — 2025" },
-  { company: "Ignytes Digital", role: "WordPress & Frontend Intern", date: "2023 — 2024" },
+  { company: "StepTech", role: "Full Stack & AI Automation Developer", date: "2026 — Now", logo: "/images/logos/steptech.png", full: true },
+  { company: "Zaple", role: "CMS & Full-Stack Developer", date: "2025 — 2026", logo: "/images/logos/zaple.png" },
+  { company: "Allied Health Media", role: "WordPress Developer (Remote)", date: "2025 — 2026", logo: "/images/logos/allied-health-media.png", full: true },
+  { company: "Tech-Zone 360", role: "WordPress & Frontend Developer", date: "2024 — 2025", logo: "/images/logos/techzone.png" },
+  { company: "Ignytes Digital", role: "WordPress & Frontend Intern", date: "2023 — 2024", logo: "/images/logos/ignytes.png", wide: true },
 ];
 
 // Shown on the home page, in its FAQ structured data and in /llms.txt

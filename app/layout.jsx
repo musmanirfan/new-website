@@ -10,10 +10,18 @@ import { site, socials } from "@/components/data";
 import { SITE_URL } from "@/components/config";
 
 // Fonts are served from the site itself: faster on phones and no outside requests
-const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 700", variable: "--font-inter", display: "swap" });
-const satoshi = localFont({ src: [{ path: "./fonts/satoshi-700.woff2", weight: "700" }, { path: "./fonts/satoshi-900.woff2", weight: "900" }], variable: "--font-satoshi", display: "swap" });
-
-const serif = localFont({ src: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic", variable: "--font-serif", display: "swap" });
+// Body text: Poppins. Headings use Helvetica (system font, see globals.css). Small labels: Fragment Mono.
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-400.woff2", weight: "400" },
+    { path: "./fonts/poppins-500.woff2", weight: "500" },
+    { path: "./fonts/poppins-600.woff2", weight: "600" },
+    { path: "./fonts/poppins-700.woff2", weight: "700" },
+  ],
+  variable: "--font-poppins",
+  display: "swap",
+});
+const mono = localFont({ src: "./fonts/fragment-mono.woff2", weight: "400", variable: "--font-mono", display: "swap" });
 
 const title = "Muhammad Usman | AI Automation & WordPress Developer Karachi";
 const description =
@@ -108,7 +116,7 @@ const graph = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${satoshi.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd graph={graph} />
       </head>

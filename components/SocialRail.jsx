@@ -1,4 +1,6 @@
 "use client";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { socials, site } from "./data";
 import { Icon } from "./ui";
@@ -8,9 +10,18 @@ import { Icon } from "./ui";
 const ITEMS = [...socials, { name: "Mail", url: `mailto:${site.email}`, label: "Email" }];
 
 export default function SocialRail() {
+  // hidden over the home hero, which has its own labels on the left edge
+  const path = usePathname();
+  const [hide, setHide] = useState(path === "/");
+  useEffect(() => {
+    const on = () => setHide(path === "/" && window.scrollY < window.innerHeight * 0.7);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [path]);
   return (
     <motion.nav
-      className="rail"
+      className={`rail ${hide ? "is-hidden" : ""}`}
       aria-label="Social media"
       initial={{ x: -80, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}

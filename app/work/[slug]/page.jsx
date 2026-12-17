@@ -5,6 +5,7 @@ import { Reveal, Arrow, Video, Mock } from "@/components/ui";
 import WorkCard from "@/components/WorkCard";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/components/config";
+import SectionHead from "@/components/SectionHead";
 
 export function generateStaticParams() {
   return work.map((p) => ({ slug: p.slug }));
@@ -148,13 +149,7 @@ export default async function CaseStudy({ params }) {
 
       <section className="sec">
         <div className="container">
-          <div className="sec-head">
-            <div>
-              <p className="eyebrow">Next</p>
-              <h2 className="h2">More projects</h2>
-            </div>
-            <Link href="/work" className="link-arrow">All projects <Arrow size={16} /></Link>
-          </div>
+          <SectionHead label="Next" title="More projects" link={<Link href="/work" className="link-arrow">All projects <Arrow size={16} /></Link>} />
           <div className="work-grid">
             {next.map((n) => <WorkCard key={n.slug} p={n} />)}
           </div>

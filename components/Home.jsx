@@ -1,72 +1,18 @@
 import Link from "next/link";
-import { site, stats, companies, services, about, experience, faq } from "./data";
-import { work, featured, automation, strip as stripList, getWork } from "./work";
+import { site, services, about, experience, faq } from "./data";
+import { work, featured, automation, getWork } from "./work";
 import { Reveal, Arrow, Icon, Mock } from "./ui";
 import WorkCard from "./WorkCard";
-
-export function Hero() {
-  const strip = stripList.map(getWork);
-  return (
-    <section className="hero" id="top">
-      <div className="container">
-        <Reveal className="hero-badge" y={16}>
-          <span className="dot" aria-hidden /> Available for new projects
-        </Reveal>
-        <Reveal as="h1" className="hero-title" delay={0.15}>
-          I build websites and AI automations that <em>bring in customers</em>
-        </Reveal>
-        <Reveal className="hero-foot" delay={0.25}>
-          <p className="hero-sub">
-            I'm Muhammad Usman, an {site.role} in Karachi. I build the site, then the system that follows up for you.
-          </p>
-          <div className="hero-cta">
-            <Link href="/#work" className="btn btn-ink">View my work <Arrow size={16} /></Link>
-            <Link href="/#contact" className="btn btn-line">Book a call</Link>
-          </div>
-        </Reveal>
-      </div>
-      <div className="strip" aria-hidden>
-        <div className="strip-track">
-          {[...strip, ...strip].map((p, i) => (
-            <div className="strip-item" key={i}><Mock src={p.cover} alt="" sizes="360px" eager={i < 4} /></div>
-          ))}
-        </div>
-      </div>
-      <div className="container">
-        <div className="hero-bottom">
-          <ul className="stats">
-            {stats.map((s) => (
-              <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
-            ))}
-          </ul>
-          <div className="companies">
-            <span>Worked with</span>
-            <ul>{companies.map((c) => <li key={c}>{c}</li>)}</ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Head({ eyebrow, title, link, id }) {
-  return (
-    <div className="sec-head">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="h2" id={id}>{title}</h2>
-      </div>
-      {link}
-    </div>
-  );
-}
+import SectionHead from "./SectionHead";
+export { default as Hero } from "./Hero";
+export { default as Manifesto } from "./Manifesto";
 
 export function SelectedWork() {
   const list = featured.map(getWork);
   return (
     <section className="sec" id="work" aria-labelledby="work-h">
       <div className="container">
-        <Reveal><Head id="work-h" eyebrow="Selected work" title="Websites I've built" link={<Link href="/work" className="link-arrow">All projects ({work.length}) <Arrow size={16} /></Link>} /></Reveal>
+        <SectionHead id="work-h" index="01" label="Selected work" title="Websites I've built" lead="Recent sites, from the first design to launch day." link={<Link href="/work" className="link-arrow">All projects ({work.length}) <Arrow size={16} /></Link>} />
         <div className="work-grid">
           {list.map((p, i) => (
             <Reveal key={p.slug} delay={0.05 * (i % 2)} y={40}><WorkCard p={p} /></Reveal>
@@ -82,7 +28,7 @@ export function Automation() {
   return (
     <section className="sec sec-alt" aria-labelledby="auto-h">
       <div className="container">
-        <Reveal><Head id="auto-h" eyebrow="AI & automation" title="Systems that do the follow-up" link={<Link href="/work?filter=ai" className="link-arrow">See all <Arrow size={16} /></Link>} /></Reveal>
+        <SectionHead id="auto-h" index="02" label="AI & automation" title="Systems that do the follow-up" lead="CRM pipelines, n8n workflows and AI agents that reply, book and follow up." link={<Link href="/work?filter=ai" className="link-arrow">See all <Arrow size={16} /></Link>} />
         <div className="auto-grid">
           {list.map((p, i) => (
             <Reveal key={p.slug} delay={0.05 * i} y={30}>
@@ -107,7 +53,7 @@ export function Services() {
   return (
     <section className="sec" id="services" aria-labelledby="svc-h">
       <div className="container">
-        <Reveal><Head id="svc-h" eyebrow="Services" title="What I can do for you" /></Reveal>
+        <SectionHead id="svc-h" index="03" label="Services" title="What I can do for you" lead="Websites, CRM automation and AI agents, built to work together." />
         <div className="svc-grid">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={0.06 * i} y={30} className="svc">
@@ -126,10 +72,10 @@ export function Services() {
 export function About() {
   return (
     <section className="sec" id="about" aria-labelledby="about-h">
-      <div className="container about">
+      <div className="container">
+        <SectionHead id="about-h" index="04" label="About me" title="I build the website, then the system behind it." />
+        <div className="about sec-body">
           <Reveal>
-            <p className="eyebrow">About me</p>
-            <h2 className="h2" id="about-h">I build the website, then the system behind it.</h2>
             <p className="about-text">{about.text}</p>
             <p className="about-text muted">{about.more}</p>
             <div className="about-cta">
@@ -141,6 +87,9 @@ export function About() {
             <ul className="xp" aria-label="Experience">
               {experience.map((x) => (
                 <li key={x.company}>
+                  <span className={`xp-logo ${x.wide ? "is-wide" : ""} ${x.full ? "is-full" : ""}`} aria-hidden>
+                    {x.logo ? <img src={x.logo} alt="" width="40" height="40" loading="lazy" /> : <span>{x.company.split(/[\s-]+/).map((w) => w[0]).join("").slice(0, 3)}</span>}
+                  </span>
                   <b>{x.company}</b>
                   <span>{x.role}</span>
                   <time>{x.date}</time>
@@ -148,6 +97,7 @@ export function About() {
               ))}
             </ul>
           </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -156,12 +106,9 @@ export function About() {
 export function Faq() {
   return (
     <section className="sec sec-alt" id="faq" aria-labelledby="faq-h">
-      <div className="container faq">
-        <Reveal>
-          <p className="eyebrow">Questions</p>
-          <h2 className="h2" id="faq-h">Good to know before we start</h2>
-        </Reveal>
-        <Reveal delay={0.1} className="faq-list">
+      <div className="container">
+        <SectionHead id="faq-h" index="05" label="Questions" title="Good to know before we start" />
+        <Reveal className="faq-list sec-body">
           {faq.map((f, i) => (
             <details key={f.q} open={i === 0}>
               <summary><h3>{f.q}</h3></summary>

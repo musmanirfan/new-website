@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { site, socials } from "./data";
 import { FORM_KEY } from "./config";
-import { Arrow, Icon, SocialLinks } from "./ui";
+import { Arrow, Reveal, SocialLinks } from "./ui";
+import SectionHead from "./SectionHead";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
@@ -38,40 +39,40 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="sec contact" aria-labelledby="contact-h">
       <div className="container">
-        <div className="contact-box">
-        <div className="contact-info">
-          <p className="eyebrow eyebrow-dark">Contact</p>
-          <h2 className="h2">Have a project in mind? Let's talk.</h2>
-          <p className="contact-lead">Tell me what you need, a website, an automation or both. I usually reply within a day.</p>
-          <ul className="contact-list">
-            <li><a href={`mailto:${site.email}`}><Icon name="Mail" size={18} />{site.email}</a></li>
-            <li><a href={site.phoneHref}><Icon name="Phone" size={18} />{site.phone}</a></li>
-            <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="WhatsApp" size={18} />WhatsApp me</a></li>
-            <li><span><Icon name="Pin" size={18} />{site.city}</span></li>
-          </ul>
-          <SocialLinks items={socials} size={17} />
-        </div>
-        <form className="contact-form" onSubmit={submit}>
-          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
-          <label><span>Your name</span><input name="name" placeholder="Jane Smith" autoComplete="name" required /></label>
-          <label><span>Email</span><input name="email" type="email" placeholder="jane@company.com" autoComplete="email" required /></label>
-          <label>
-            <span>I need help with</span>
-            <select name="service" defaultValue="A website">
-              <option>A website</option>
-              <option>CRM & automation</option>
-              <option>An AI agent</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label><span>Message</span><textarea name="message" rows={4} placeholder="A few lines about your project" /></label>
-          <button className="btn btn-accent btn-block" type="submit" disabled={status === "sending"}>
-            {label} {status === "idle" && <Arrow size={16} />}
-          </button>
-          <p className="form-note" aria-live="polite">{status === "sent" ? "Thanks! I'll get back to you soon." : "No spam. Your details are only used to reply."}</p>
-        </form>
+        <SectionHead id="contact-h" label="Contact" title="Have a project in mind? Let's talk." lead="Tell me what you need, a website, an automation or both. I usually reply within a day." />
+        <div className="contact-grid sec-body">
+          <Reveal className="contact-info">
+            <p className="contact-status"><span className="dot" aria-hidden /> Available for new projects</p>
+            <ul className="contact-rows">
+              <li><a href={`mailto:${site.email}`}><span className="cr-k">Email</span><span className="cr-v">{site.email}</span><Arrow size={18} /></a></li>
+              <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><span className="cr-k">WhatsApp</span><span className="cr-v">Message me</span><Arrow size={18} /></a></li>
+              <li><a href={site.phoneHref}><span className="cr-k">Phone</span><span className="cr-v">{site.phone}</span><Arrow size={18} /></a></li>
+              <li><span className="cr-row"><span className="cr-k">Based in</span><span className="cr-v">{site.city}</span><span className="cr-time">UTC+5</span></span></li>
+            </ul>
+            <SocialLinks items={socials} size={17} />
+          </Reveal>
+          <Reveal delay={0.08}>
+            <form className="contact-form" onSubmit={submit}>
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
+              <div className="cf-row">
+                <label><span>Your name</span><input name="name" placeholder="Jane Smith" autoComplete="name" required /></label>
+                <label><span>Email</span><input name="email" type="email" placeholder="jane@company.com" autoComplete="email" required /></label>
+              </div>
+              <fieldset className="cf-chips">
+                <legend>I need help with</legend>
+                {["A website", "CRM & automation", "An AI agent", "Something else"].map((o, i) => (
+                  <label key={o} className="chip"><input type="radio" name="service" value={o} defaultChecked={i === 0} /><span>{o}</span></label>
+                ))}
+              </fieldset>
+              <label><span>Message</span><textarea name="message" rows={4} placeholder="A few lines about your project" /></label>
+              <button className="btn btn-ink btn-block cf-send" type="submit" disabled={status === "sending"}>
+                {label} {status === "idle" && <Arrow size={16} />}
+              </button>
+              <p className="form-note" aria-live="polite">{status === "sent" ? "Thanks! I'll get back to you soon." : "No spam. Your details are only used to reply."}</p>
+            </form>
+          </Reveal>
         </div>
       </div>
     </section>

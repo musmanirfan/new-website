@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { nav, site } from "./data";
 import { Arrow } from "./ui";
 
@@ -27,6 +28,8 @@ export function Logo() {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const [onHero, setOnHero] = useState(path === "/");
 
   // keep the page still behind the open mobile menu
   useEffect(() => {
@@ -41,14 +44,18 @@ export default function Header() {
   }, [open]);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 10);
+    const on = () => {
+      setScrolled(window.scrollY > 10);
+      // the home hero is dark: keep the header light-on-dark until it has scrolled past
+      setOnHero(path === "/" && window.scrollY < window.innerHeight - 80);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [path]);
 
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""} ${onHero && !open ? "is-dark" : ""}`}>
       <div className="container header-in">
         <Logo />
         <nav className="header-nav" aria-label="Main">

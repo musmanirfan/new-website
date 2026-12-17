@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { motion, useInView } from "motion/react";
 
 // One calm fade-up for everything. Short distance and no spring, so it stays smooth on phones.
@@ -92,5 +92,69 @@ export function SocialLinks({ items, className = "", size = 18, labels = false }
         </li>
       ))}
     </ul>
+  );
+}
+
+// Text that "decodes" from random characters, like a terminal. Runs once when it comes on screen,
+// and again on hover when replayOnHover is set. Screen readers get the plain text.
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/\\*+<>";
+export function Scramble({ text, className, delay = 0, duration = 700, replayOnHover = false, as: Tag = "span" }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -5% 0px" });
+  const run = useRef(0);
+  const play = (wait = 0) => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
+    const id = ++run.current;
+    const start = performance.now() + wait;
+    const tick = (now) => {
+      if (id !== run.current) return;
+      const t = Math.max(0, (now - start) / duration);
+      const done = Math.floor(t * text.length);
+      let out = "";
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        out += i < done || c === " " ? c : now < start ? "\u00a0" : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = text;
+    };
+    requestAnimationFrame(tick);
+  };
+  useEffect(() => { if (inView) play(delay * 1000); }, [inView]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Tag className={className} aria-label={text} onMouseEnter={replayOnHover ? () => play(0) : undefined}>
+      <span ref={ref} aria-hidden>{text}</span>
+    </Tag>
+  );
+}
+
+// Words that slide up out of a mask, one after another.
+// The in-view check sits on a wrapper: the words themselves start clipped, so they never count as visible.
+export function SplitWords({ text, delay = 0, stagger = 0.045, duration = 0.9, animateNow = false }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const show = animateNow || seen;
+  const words = text.split(" ");
+  return (
+    <span ref={ref} className="sw-wrap">
+      {words.map((w, i) => (
+        <Fragment key={i}>
+          <span className="sw" aria-hidden>
+            <motion.span
+              className="sw-in"
+              initial={{ y: "110%" }}
+              animate={show ? { y: "0%" } : { y: "110%" }}
+              transition={{ duration, ease: [0.22, 1, 0.36, 1], delay: delay + i * stagger }}
+            >
+              {w}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : ""}
+        </Fragment>
+      ))}
+    </span>
   );
 }
